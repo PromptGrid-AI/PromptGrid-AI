@@ -75,6 +75,13 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1772038017772479"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className="min-h-screen flex flex-col bg-[#FAF9FD] dark:bg-[#070A12] text-gray-900 dark:text-gray-100 antialiased selection:bg-purple-100 selection:text-purple-900 dark:selection:bg-purple-900/50 dark:selection:text-purple-200">
         <ScrollToTop />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
