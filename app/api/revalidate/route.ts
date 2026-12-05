@@ -1,12 +1,25 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
+import { timingSafeEqual } from 'crypto';
+
+const VALID_CATEGORIES = new Set(['prompts', 'alternatives', 'fixes']);
+const SLUG_REGEX = /^[a-z0-9-]+$/;
+
+function verifyBearerToken(authHeader: string | null, secret: string | undefined): boolean {
+  if (!authHeader || !secret) return false;
+  const expected = `Bearer ${secret}`;
+  const a = Buffer.from(authHeader, 'utf8');
+  const b = Buffer.from(expected, 'utf8');
+  if (a.length !== b.length) return false;
+  return timingSafeEqual(a, b);
+}
 
 export async function POST(request: NextRequest) {
   const authHeader = request.headers.get('authorization');
   const secret = process.env.REVALIDATION_SECRET_TOKEN;
 
-  // Verify Bearer Secret Token
-  if (!secret || authHeader !== `Bearer ${secret}`) {
+  // Constant-time Bearer Secret Token check
+  if (!verifyBearerToken(authHeader, secret)) {
     return NextResponse.json(
       { message: 'Unauthorized: Invalid secret token' },
       { status: 401 }
@@ -17,9 +30,14 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const { slug, category } = body;
 
-    if (!slug || !category) {
+    if (
+      typeof slug !== 'string' ||
+      typeof category !== 'string' ||
+      !VALID_CATEGORIES.has(category) ||
+      !SLUG_REGEX.test(slug)
+    ) {
       return NextResponse.json(
-        { message: 'Bad Request: Missing slug or category parameter' },
+        { message: 'Bad Request: Invalid slug or category parameter' },
         { status: 400 }
       );
     }
@@ -35,9 +53,9 @@ export async function POST(request: NextRequest) {
       path: `/${category}/${slug}`,
       timestamp: Date.now(),
     });
-  } catch (err) {
+  } catch {
     return NextResponse.json(
-      { message: 'Internal Server Error during revalidation', error: String(err) },
+      { message: 'Internal Server Error during revalidation' },
       { status: 500 }
     );
   }

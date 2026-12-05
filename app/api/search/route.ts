@@ -4,7 +4,9 @@ import { MOCK_POSTS, Post } from '@/lib/mock-data';
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
-  const q = searchParams.get('q')?.trim() || '';
+  const rawQuery = searchParams.get('q')?.trim().slice(0, 100) || '';
+  // Strip PostgREST filter metacharacters and SQL LIKE wildcards
+  const q = rawQuery.replace(/[,().%_*\\]/g, ' ').trim();
 
   if (!q) {
     // Return recent posts if no query

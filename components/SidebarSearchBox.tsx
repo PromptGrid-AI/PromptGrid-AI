@@ -21,6 +21,7 @@ export default function SidebarSearchBox() {
           placeholder="Search guides & prompts..."
           value={query}
           onChange={(e) => setQuery(e.target.value)}
+          suppressHydrationWarning
           className="w-full pl-4 pr-10 py-2.5 rounded-xl bg-white dark:bg-[#0B0F19] border border-gray-200 dark:border-gray-700 text-xs text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:outline-none focus:border-[#6C5CE7] transition-all"
         />
         <button

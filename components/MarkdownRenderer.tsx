@@ -5,6 +5,7 @@ import Link from 'next/link';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
+import rehypeSanitize from 'rehype-sanitize';
 import rehypeHighlight from 'rehype-highlight';
 
 import { slugifyHeading } from '@/lib/toc';
@@ -51,7 +52,7 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
     <div className="prose prose-purple dark:prose-invert max-w-none text-gray-700 dark:text-gray-300 leading-relaxed font-sans space-y-4">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
-        rehypePlugins={[rehypeRaw, rehypeHighlight]}
+        rehypePlugins={[rehypeRaw, rehypeSanitize, rehypeHighlight]}
         components={{
           h2: ({ node, children, ...props }) => {
             const text = getNodeText(children);
@@ -127,12 +128,18 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
           ),
           a: ({ href = '', children, ...props }) => {
             const isInternal = href.startsWith('/') && !href.startsWith('//');
+            const isSafeExternal =
+              href.startsWith('https://') ||
+              href.startsWith('http://') ||
+              href.startsWith('mailto:') ||
+              href.startsWith('#');
+            const safeHref = isInternal || isSafeExternal ? href : '#';
             const linkClass =
               'text-[#6C5CE7] dark:text-[#A78BFA] font-medium underline underline-offset-4 hover:text-[#5B4BD5] dark:hover:text-white transition-colors';
 
             if (isInternal) {
               return (
-                <Link href={href} className={linkClass} {...props}>
+                <Link href={safeHref} className={linkClass} {...props}>
                   {children}
                 </Link>
               );
@@ -140,7 +147,7 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
 
             return (
               <a
-                href={href}
+                href={safeHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={linkClass}
