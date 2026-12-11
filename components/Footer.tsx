@@ -115,6 +115,16 @@ export default function Footer() {
             </h4>
             <ul className="space-y-3 text-sm text-gray-500 dark:text-gray-400">
               <li>
+                <Link href="/about" className="hover:text-[#6C5CE7] dark:hover:text-[#A78BFA] transition-colors">
+                  About Us
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="hover:text-[#6C5CE7] dark:hover:text-[#A78BFA] transition-colors">
+                  Contact Us
+                </Link>
+              </li>
+              <li>
                 <Link
                   href="/privacy"
                   className="hover:text-[#6C5CE7] dark:hover:text-[#A78BFA] transition-colors"
@@ -123,14 +133,20 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <span className="text-gray-400 dark:text-gray-600">
+                <Link
+                  href="/terms"
+                  className="hover:text-[#6C5CE7] dark:hover:text-[#A78BFA] transition-colors"
+                >
                   Terms of Service
-                </span>
+                </Link>
               </li>
               <li>
-                <span className="text-gray-400 dark:text-gray-600">
+                <Link
+                  href="/editorial-guidelines"
+                  className="hover:text-[#6C5CE7] dark:hover:text-[#A78BFA] transition-colors"
+                >
                   Editorial Guidelines
-                </span>
+                </Link>
               </li>
             </ul>
           </div>

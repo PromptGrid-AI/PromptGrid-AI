@@ -102,10 +102,31 @@ export default async function Sidebar() {
         </div>
       </div>
 
-      {/* 4. Sponsored Card */}
-      <div className="rounded-2xl p-7 bg-[#F3F4F6] dark:bg-[#131722] border border-gray-200/60 dark:border-gray-800/80 text-center transition-colors">
-        <h4 className="text-xs font-bold text-gray-700 dark:text-gray-300">Sponsored</h4>
-        <p className="text-[10px] text-gray-400 dark:text-gray-500 mt-1">Sponsored card</p>
+      {/* 4. Explore Topics Widget */}
+      <div className="bg-white dark:bg-[#131722] rounded-2xl p-5 border border-gray-100 dark:border-gray-800/80 shadow-[0_2px_8px_rgba(0,0,0,0.02)] transition-colors">
+        <h3 className="text-xs font-bold text-[#111827] dark:text-white mb-3">
+          Explore Topics
+        </h3>
+        <div className="flex flex-wrap gap-2">
+          <Link
+            href="/prompts"
+            className="px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-[#EDE9FE] dark:bg-[#6C5CE7]/20 text-[#6C5CE7] dark:text-[#A78BFA] hover:bg-[#DDD6FE] dark:hover:bg-[#6C5CE7]/30 transition-colors"
+          >
+            AI Prompts
+          </Link>
+          <Link
+            href="/alternatives"
+            className="px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-gray-100 dark:bg-[#1C2130] text-gray-700 dark:text-gray-300 hover:text-[#6C5CE7] dark:hover:text-[#A78BFA] transition-colors"
+          >
+            Free Alternatives
+          </Link>
+          <Link
+            href="/fixes"
+            className="px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-gray-100 dark:bg-[#1C2130] text-gray-700 dark:text-gray-300 hover:text-[#6C5CE7] dark:hover:text-[#A78BFA] transition-colors"
+          >
+            API Error Fixes
+          </Link>
+        </div>
       </div>
 
     </aside>
